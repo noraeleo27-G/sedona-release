@@ -1,0 +1,142 @@
+:root {
+  --bg: #f5f3ef;
+  --card: #ffffff;
+  --text: #3a3a3a;
+  --muted: #7a7670;
+  --accent: #6a8f84;
+  --accent-soft: #e3ece8;
+  --border: #ddd8d0;
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  line-height: 1.7;
+  -webkit-text-size-adjust: 100%;
+}
+
+.app {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 24px 16px 32px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.top { text-align: center; margin-bottom: 16px; }
+.top h1 { font-size: 20px; font-weight: 500; margin: 0; letter-spacing: 2px; }
+.progress { color: var(--muted); font-size: 14px; margin: 4px 0 0; min-height: 1.7em; }
+
+.screen {
+  display: none;
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 28px 20px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+}
+.screen.active { display: block; animation: fade 0.5s ease; }
+
+@keyframes fade {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+h2 { font-size: 21px; font-weight: 500; margin: 0 0 16px; line-height: 1.6; }
+h3 { font-size: 17px; font-weight: 500; margin: 28px 0 8px; }
+p { margin: 0 0 14px; }
+.lead { font-size: 18px; }
+.hint { color: var(--muted); font-size: 14px; }
+.error { color: #b06a5a; font-size: 14px; }
+.emotion-name { color: var(--accent); }
+
+.text-input {
+  width: 100%;
+  font-size: 17px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--text);
+  outline: none;
+}
+.text-input:focus { border-color: var(--accent); }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+.chip {
+  border: 1px solid var(--border);
+  background: #fff;
+  color: var(--text);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 15px;
+  cursor: pointer;
+  font-family: inherit;
+}
+.chip.selected { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+.rating { text-align: center; margin: 8px 0 12px; }
+.rating-value { display: block; font-size: 44px; font-weight: 300; color: var(--accent); line-height: 1.2; }
+.rating input[type="range"] { width: 100%; accent-color: var(--accent); height: 32px; }
+.rating-ends { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); }
+
+.btn {
+  display: block;
+  width: 100%;
+  font-family: inherit;
+  font-size: 17px;
+  padding: 14px;
+  margin-top: 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: #fff;
+  color: var(--text);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.btn:active { background: var(--accent-soft); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn.primary:active { opacity: 0.85; }
+
+.question h2 { text-align: center; margin: 24px 0 28px; font-size: 22px; }
+.question h2 + .hint { margin-top: -16px; }
+.center { text-align: center; }
+.options .btn { margin-top: 12px; }
+
+.row { display: flex; gap: 12px; }
+.row .btn { flex: 1; }
+
+.compare { margin: 20px 0; }
+.compare-item {
+  display: grid;
+  grid-template-columns: 4em 2.5em 1fr;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.compare-label { color: var(--muted); font-size: 15px; }
+.compare-num { font-size: 26px; font-weight: 300; text-align: center; }
+.bar { height: 10px; background: #eeebe6; border-radius: 99px; overflow: hidden; }
+.bar-fill { height: 100%; background: #c9b9a6; border-radius: 99px; transition: width 0.8s ease; }
+.bar-fill.now { background: var(--accent); }
+
+.notice {
+  margin-top: auto;
+  padding-top: 24px;
+  font-size: 12px;
+  color: var(--muted);
+  text-align: center;
+  line-height: 1.6;
+}
+
+@media (hover: hover) {
+  .btn:hover { background: var(--accent-soft); }
+  .btn.primary:hover { background: var(--accent); opacity: 0.9; }
+  .chip:hover { border-color: var(--accent); }
+}

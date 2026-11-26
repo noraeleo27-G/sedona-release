@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>圣多纳释放练习</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <h1>圣多纳释放练习</h1>
+      <p class="progress" id="progress" aria-live="polite"></p>
+    </header>
+
+    <!-- 开始页 -->
+    <section class="screen active" id="screen-start">
+      <p class="lead">找一个安静的地方，慢慢呼吸几次。</p>
+      <p>接下来会一次问你一个问题。每个答案都没有对错，诚实地回应当下的感觉就好。</p>
+      <button class="btn primary" data-action="begin">开始练习</button>
+    </section>
+
+    <!-- 第 1 步：识别情绪 + 打分 -->
+    <section class="screen" id="screen-1">
+      <h2>此刻，你感受到的是什么？</h2>
+      <p class="hint">可以自己写，也可以从下面的词语里选一个。</p>
+      <input type="text" id="emotion-input" class="text-input" maxlength="20" placeholder="比如：焦虑" autocomplete="off">
+      <div class="chips" id="emotion-chips"></div>
+
+      <h3>这个感受有多强烈？</h3>
+      <div class="rating">
+        <output class="rating-value" id="rating1-value">5</output>
+        <input type="range" id="rating1" min="0" max="10" step="1" value="5" aria-label="强度 0 到 10">
+        <div class="rating-ends"><span>0 很轻</span><span>10 很强</span></div>
+      </div>
+      <p class="error" id="emotion-error" hidden>请写下或选择一个感受。</p>
+      <button class="btn primary" data-action="to-2">下一步</button>
+    </section>
+
+    <!-- 第 2 步：身体部位 -->
+    <section class="screen" id="screen-2">
+      <h2>把注意力轻轻放在<span class="emotion-name"></span>上。</h2>
+      <p>不用分析它，只是去感受它。</p>
+      <p>它在身体的哪个地方吗？也许是胸口、喉咙、肚子，或者别的地方。</p>
+      <div class="chips" id="body-chips"></div>
+      <p class="hint">选不选都可以，感受到了就继续。</p>
+      <button class="btn primary" data-action="to-3">我在感受它</button>
+    </section>
+
+    <!-- 第 3 步：允许它在这里 -->
+    <section class="screen question" id="screen-3">
+      <h2 id="q3-text"></h2>
+      <div class="options" data-next="4">
+        <button class="btn option">可以</button>
+        <button class="btn option">不可以</button>
+        <button class="btn option">不知道</button>
+      </div>
+    </section>
+
+    <!-- 第 4 步：允许它离开 -->
+    <section class="screen question" id="screen-4">
+      <h2 id="q4-text"></h2>
+      <div class="options" data-next="5">
+        <button class="btn option">可以</button>
+        <button class="btn option">不可以</button>
+        <button class="btn option">不知道</button>
+      </div>
+    </section>
+
+    <!-- 第 5 步：愿意随它去 -->
+    <section class="screen question" id="screen-5">
+      <h2 id="q5-text"></h2>
+      <div class="options" data-next="6">
+        <button class="btn option">愿意</button>
+        <button class="btn option">不愿意</button>
+        <button class="btn option">不知道</button>
+      </div>
+    </section>
+
+    <!-- 第 6 步：什么时候 -->
+    <section class="screen question" id="screen-6">
+      <h2>什么时候？</h2>
+      <div class="options" data-next="after-6">
+        <button class="btn option">现在</button>
+        <button class="btn option">稍后</button>
+        <button class="btn option">不知道</button>
+      </div>
+    </section>
+
+    <!-- 一轮释放之后：这个感受背后的"想要" -->
+    <section class="screen question" id="screen-want">
+      <h2>这个感受背后，<br>更像是想要什么？</h2>
+      <p class="hint center">凭第一感觉选就好，没有对错。</p>
+      <div class="options" data-next="want">
+        <button class="btn option">想要控制</button>
+        <button class="btn option">想要认可</button>
+        <button class="btn option">想要安全</button>
+        <button class="btn option">想要合一</button>
+        <button class="btn option">不确定</button>
+      </div>
+    </section>
+
+    <!-- 第 7 步：重新打分 -->
+    <section class="screen" id="screen-7">
+      <h2>现在再感受一下<span class="emotion-name"></span>，它有多强烈？</h2>
+      <div class="rating">
+        <output class="rating-value" id="rating2-value">5</output>
+        <input type="range" id="rating2" min="0" max="10" step="1" value="5" aria-label="强度 0 到 10">
+        <div class="rating-ends"><span>0 很轻</span><span>10 很强</span></div>
+      </div>
+      <p class="hint">变了、没变、变强了，都很正常。</p>
+      <div class="row">
+        <button class="btn primary" data-action="again">再来一轮</button>
+        <button class="btn" data-action="finish">结束</button>
+      </div>
+    </section>
+
+    <!-- 结束页 -->
+    <section class="screen" id="screen-end">
+      <h2>练习结束</h2>
+      <p>你刚才陪伴了<span class="emotion-name"></span>一会儿，共 <span id="round-count"></span> 轮。</p>
+      <div class="compare">
+        <div class="compare-item">
+          <span class="compare-label">开始时</span>
+          <span class="compare-num" id="start-score"></span>
+          <div class="bar"><div class="bar-fill" id="start-bar"></div></div>
+        </div>
+        <div class="compare-item">
+          <span class="compare-label">现在</span>
+          <span class="compare-num" id="end-score"></span>
+          <div class="bar"><div class="bar-fill now" id="end-bar"></div></div>
+        </div>
+      </div>
+      <p id="end-note"></p>
+      <button class="btn primary" data-action="restart">开始新的练习</button>
+    </section>
+
+    <footer class="notice">
+      本练习仅用于自我觉察和放松，不能替代专业的心理或医疗帮助。如果你感到难以承受，请联系专业人士或当地的心理援助热线。
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
