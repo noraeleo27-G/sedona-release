@@ -13,22 +13,110 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="释放练习">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="theme-color" content="#f5f3ef">
+  <meta name="theme-color" content="#edf2ef">
 
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="is-home">
+  <!-- 晨雾：几团很淡的光，慢慢漂移 -->
+  <div class="fog" aria-hidden="true"><span class="f1"></span><span class="f2"></span><span class="f3"></span></div>
+
+  <!-- 背景声音：右上角始终可见的小按钮 -->
+  <div class="sound-dock" id="sound-dock">
+    <button type="button" class="sound-btn" id="sound-toggle" aria-pressed="true" aria-label="背景声音">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="7.5" cy="12" r="2.2"/>
+        <path class="arc arc1" d="M11.5 8.6a4.8 4.8 0 0 1 0 6.8"/>
+        <path class="arc arc2" d="M14.6 5.8a9 9 0 0 1 0 12.4"/>
+      </svg>
+    </button>
+    <button type="button" class="sound-btn small" id="sound-more" aria-expanded="false" aria-controls="sound-pop" aria-label="音量与音色">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M5 9h14M5 15h14"/>
+        <circle cx="9.5" cy="9" r="1.9"/>
+        <circle cx="14.5" cy="15" r="1.9"/>
+      </svg>
+    </button>
+    <div class="sound-pop" id="sound-pop" hidden>
+      <label class="pop-label" for="pop-volume">音量</label>
+      <input type="range" id="pop-volume" class="soft-range" min="0" max="100" step="1">
+      <p class="pop-label">声音</p>
+      <div class="pop-types" id="pop-types"></div>
+      <button type="button" class="pop-link" data-action="settings">更多声音设置 ›</button>
+    </div>
+  </div>
+
   <main class="app">
     <header class="top">
       <h1>圣多纳释放练习</h1>
       <p class="progress" id="progress" aria-live="polite"></p>
+      <div class="steps" id="steps" aria-hidden="true" hidden></div>
     </header>
 
+    <!-- 可选书写区：练习过程中一直在页面上方，默认收起 -->
+    <section class="journal" id="journal" hidden>
+      <button type="button" class="journal-toggle" id="journal-toggle" aria-expanded="false" aria-controls="journal-body">
+        <span class="journal-dot" aria-hidden="true"></span>
+        <span class="journal-text">
+          <span class="journal-title">想写下发生的事吗</span>
+          <span class="journal-sub" id="journal-sub">点开就可以写，随时收起</span>
+        </span>
+        <span class="journal-chevron" aria-hidden="true"></span>
+      </button>
+      <div class="journal-body" id="journal-body" inert>
+        <div class="journal-clip">
+          <div class="journal-inner">
+            <label class="journal-label" for="journal-event">事情是这样的……</label>
+            <textarea id="journal-event" rows="2" placeholder="慢慢写，不需要写得完整。"></textarea>
+            <label class="journal-label" for="journal-feeling">我心里的感觉是……</label>
+            <textarea id="journal-feeling" rows="2" placeholder="哪怕只有一个词也可以。"></textarea>
+            <p class="journal-note">不想写也完全可以，直接释放就好。</p>
+            <p class="journal-saved" id="journal-saved" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 问题之间的呼吸停留：一颗涟漪 + 一句很轻的话，轻触也可以继续 -->
+    <section class="breath" id="breath" hidden aria-live="polite">
+      <div class="breath-orb" aria-hidden="true">
+        <span class="ring"></span><span class="ring"></span><span class="ring"></span>
+        <span class="core"></span>
+      </div>
+      <p class="breath-line" id="breath-line"></p>
+    </section>
+
     <!-- 开始页 -->
-    <section class="screen active" id="screen-start">
-      <p class="lead">找一个安静的地方，慢慢呼吸几次。</p>
-      <p>接下来会一次问你一个问题。每个答案都没有对错，诚实地回应当下的感觉就好。</p>
-      <button class="btn primary" data-action="begin">开始练习</button>
+    <section class="screen home active" id="screen-start">
+      <p class="home-date" id="home-date"></p>
+      <h1 class="home-title">圣多纳释放</h1>
+      <p class="home-tagline">让感受来，也让它走</p>
+
+      <!-- 会呼吸的涟漪，本身就是"开始"按钮 -->
+      <button type="button" class="hero" data-action="begin" aria-label="开始练习">
+        <span class="ring"></span><span class="ring"></span><span class="ring"></span>
+        <span class="core"><b>开始</b><small>慢慢来</small></span>
+      </button>
+      <p class="home-hint">找一个安静的地方，慢慢呼吸几次，再轻触开始。<br>接下来一次只问一个问题，每个答案都没有对错。</p>
+
+      <section class="glass week" aria-label="这一周的涟漪">
+        <div class="week-head"><span>这一周的涟漪</span><span id="week-count"></span></div>
+        <div class="days" id="week-days"></div>
+      </section>
+
+      <div class="pair">
+        <button type="button" class="glass tile" data-action="history">
+          <span class="mark history" aria-hidden="true"></span>
+          <span class="tile-t">历史记录</span>
+          <span class="tile-s">日历与每一次练习</span>
+        </button>
+        <button type="button" class="glass tile" data-action="harvests">
+          <span class="mark harvest" aria-hidden="true"></span>
+          <span class="tile-t">收获</span>
+          <span class="tile-s">后来的转变</span>
+        </button>
+      </div>
+      <button type="button" class="soft-link home-settings" data-action="settings">声音与设置 ›</button>
     </section>
 
     <!-- 第 1 步：识别情绪 + 打分 -->
@@ -143,7 +231,186 @@
         </div>
       </div>
       <p id="end-note"></p>
+      <p class="hint" id="end-saved"></p>
       <button class="btn primary" data-action="restart">开始新的练习</button>
+      <button class="btn" data-action="history">查看历史</button>
+    </section>
+
+    <!-- 历史：日历 + 全部记录 -->
+    <section class="screen" id="screen-history">
+      <div class="screen-head">
+        <button type="button" class="back-btn" data-action="home">‹ 返回</button>
+      </div>
+      <h2>历史</h2>
+
+      <div class="calendar">
+        <div class="cal-head">
+          <button type="button" class="cal-nav" data-action="cal-prev" aria-label="上个月">‹</button>
+          <span class="cal-title" id="cal-title"></span>
+          <button type="button" class="cal-nav" data-action="cal-next" aria-label="下个月">›</button>
+        </div>
+        <div class="cal-week" aria-hidden="true">
+          <span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span>
+        </div>
+        <div class="cal-grid" id="cal-grid"></div>
+        <div class="cal-legend">
+          <span><i class="legend-dot practice"></i>练习</span>
+          <span><i class="legend-dot harvest"></i>收获</span>
+        </div>
+      </div>
+
+      <div class="day-panel" id="day-panel" hidden>
+        <h3 id="day-title"></h3>
+        <div id="day-list"></div>
+      </div>
+
+      <h3>全部记录</h3>
+      <p class="hint" id="history-empty" hidden>还没有记录。完成一次练习后，它会出现在这里。</p>
+      <div class="record-list" id="record-list"></div>
+
+      <div class="link-row">
+        <button type="button" class="soft-link" data-action="harvests-from-history">收获 ›</button>
+        <button type="button" class="soft-link" data-action="open-backup">备份与隐私 ›</button>
+      </div>
+    </section>
+
+    <!-- 一条记录的详情 -->
+    <section class="screen" id="screen-record">
+      <div class="screen-head">
+        <button type="button" class="back-btn" data-action="back">‹ 返回</button>
+      </div>
+      <div id="record-detail"></div>
+
+      <!-- 关联到这次练习的收获 -->
+      <div class="later" id="record-later">
+        <h3>后来的转变</h3>
+        <div class="record-list" id="record-harvests"></div>
+        <button type="button" class="soft-btn" data-action="harvest-for-record">＋ 写下后来的转变</button>
+      </div>
+
+      <button class="btn quiet" data-action="rec-delete-ask">删除这条记录</button>
+      <div class="confirm" id="rec-delete-confirm" hidden>
+        <p>删除后就找不回来了。确定要删除这条记录吗？</p>
+        <div class="row">
+          <button class="btn" data-action="rec-delete-cancel">先不删除</button>
+          <button class="btn warn" data-action="rec-delete-do">删除</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 收获：列表 -->
+    <section class="screen" id="screen-harvests">
+      <div class="screen-head">
+        <button type="button" class="back-btn" data-action="back">‹ 返回</button>
+      </div>
+      <h2>收获</h2>
+      <p class="hint">释放之后，生活里也许有了一些变化，原本困扰你的事也许不一样了。想记下来的时候，就写在这里。</p>
+      <button class="btn primary" data-action="harvest-new">写下一份收获</button>
+      <p class="hint center" id="harvests-empty" hidden>还没有收获。不着急，等你想写的时候再来。</p>
+      <div class="record-list harvest-list" id="harvest-list"></div>
+    </section>
+
+    <!-- 收获：详情 -->
+    <section class="screen" id="screen-harvest">
+      <div class="screen-head">
+        <button type="button" class="back-btn" data-action="back">‹ 返回</button>
+      </div>
+      <div id="harvest-detail"></div>
+      <div class="row">
+        <button class="btn" data-action="harvest-edit">编辑</button>
+        <button class="btn quiet" data-action="harvest-delete-ask">删除</button>
+      </div>
+      <div class="confirm" id="harvest-delete-confirm" hidden>
+        <p>删除后就找不回来了。确定要删除这份收获吗？（关联的练习记录不会受影响。）</p>
+        <div class="row">
+          <button class="btn" data-action="harvest-delete-cancel">先不删除</button>
+          <button class="btn warn" data-action="harvest-delete-do">删除</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 收获：写下 / 编辑 -->
+    <section class="screen" id="screen-harvest-edit">
+      <div class="screen-head">
+        <button type="button" class="back-btn" data-action="back">‹ 返回</button>
+      </div>
+      <h2 id="harvest-edit-title">写下收获</h2>
+
+      <label class="journal-label" for="harvest-change">从释放以后，生活里发生的转变</label>
+      <textarea class="soft-textarea" id="harvest-change" rows="3" placeholder="哪怕是很小的变化，也值得记下来。"></textarea>
+
+      <label class="journal-label" for="harvest-event">原本困扰我的事，后来怎么样了</label>
+      <textarea class="soft-textarea" id="harvest-event" rows="3" placeholder="它变了、淡了，或者还在，都可以写。"></textarea>
+
+      <h3>关联到过去的练习 <span class="hint-inline">（可选，可以选几条）</span></h3>
+      <p class="hint" id="pick-empty" hidden>还没有练习记录，可以先不关联。</p>
+      <div class="pick-list" id="pick-list"></div>
+
+      <p class="error" id="harvest-error" hidden>写下一点点就可以保存。</p>
+      <button class="btn primary" data-action="harvest-save">保存</button>
+      <button class="btn" data-action="back">取消</button>
+    </section>
+
+    <!-- 设置：背景声音 -->
+    <section class="screen" id="screen-settings">
+      <div class="screen-head">
+        <button type="button" class="back-btn" data-action="back">‹ 返回</button>
+      </div>
+      <h2>设置</h2>
+
+      <h3>背景声音</h3>
+      <label class="switch-row" for="set-sound-on">
+        <span>
+          <span class="switch-title">播放背景声音</span>
+          <span class="switch-sub">点"开始"练习时，声音会慢慢响起</span>
+        </span>
+        <input type="checkbox" id="set-sound-on" class="switch">
+      </label>
+
+      <h3>音色 <span class="hint-inline">（轻触可以试听）</span></h3>
+      <div class="sound-types" id="set-types"></div>
+
+      <h3>音量 <span class="hint-inline" id="set-volume-value"></span></h3>
+      <input type="range" id="set-volume" class="soft-range" min="0" max="100" step="1" aria-label="音量">
+
+      <div class="note-card">
+        <p>如果听不到声音，请检查手机的静音键和音量。</p>
+        <p>这些声音都是用代码实时合成的，没有使用任何录音或外部音频文件。</p>
+        <p>切到后台或锁屏时，声音会自动暂停，回来后继续。</p>
+      </div>
+    </section>
+
+    <!-- 备份与隐私 -->
+    <section class="screen" id="screen-backup">
+      <div class="screen-head">
+        <button type="button" class="back-btn" data-action="back">‹ 返回</button>
+      </div>
+      <h2>备份与隐私</h2>
+      <p>你的练习记录、收获和写下的内容，只保存在这台设备的浏览器里，不会上传到任何地方。</p>
+      <p class="hint">清除浏览器数据或换手机时，记录可能会丢失。可以不时导出一份备份，自己保存好。</p>
+      <p class="hint">在 iPhone 上，从主屏幕图标打开和在 Safari 里打开，记录是分开保存的，建议固定用一种方式打开。</p>
+
+      <h3>备份</h3>
+      <button class="btn" data-action="export">导出所有记录和收获</button>
+
+      <h3>恢复</h3>
+      <p class="hint">选择之前导出的备份文件。现有的记录和收获会保留，相同的内容不会重复添加。</p>
+      <label class="btn file-btn">
+        选择备份文件
+        <input type="file" id="import-file" accept=".json,application/json">
+      </label>
+
+      <p class="msg" id="backup-msg" aria-live="polite"></p>
+
+      <h3>清除</h3>
+      <button class="btn quiet" data-action="clear-ask">清除所有记录和收获</button>
+      <div class="confirm" id="clear-confirm" hidden>
+        <p id="clear-confirm-text"></p>
+        <div class="row">
+          <button class="btn" data-action="clear-cancel">先不清除</button>
+          <button class="btn warn" data-action="clear-do">确定清除</button>
+        </div>
+      </div>
     </section>
 
     <footer class="notice">
@@ -151,6 +418,9 @@
     </footer>
   </main>
 
+  <script src="storage.js"></script>
+  <script src="sound.js"></script>
   <script src="app.js"></script>
+  <script src="history.js"></script>
 </body>
 </html>
